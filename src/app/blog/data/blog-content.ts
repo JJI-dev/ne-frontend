@@ -14,7 +14,9 @@ export interface BlogPost {
 }
 
 /* 본문은 content/blog/{slug}.mdx 에 작성합니다. 최신 글이 위로. */
-export const posts: BlogPost[] = []
+export const posts: BlogPost[] = [
+  { id: 1, slug: 'ai-prompt-design', title: 'AI 프롬프트는 어떻게 써야할까? - 디자인편', category: 'Ai', date: '2026-11-20', tags: ['#AI', '#프롬프트'], excerpt: '프롬프트를 잘 쓰기 위한 기본 원칙을 정리합니다.', color: '#B31B1B' },
+]
 
 export function getPostBySlug(slug: string) {
   return posts.find(p => p.slug === slug)

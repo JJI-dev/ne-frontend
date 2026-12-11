@@ -91,7 +91,7 @@ export default function BlogList() {
             <div key={c} className={`blog-col${c === 1 ? ' is-offset' : ''}`}>
               {col.map(({ post, index }) => (
                 <Link key={post.id} href={`/blog/${post.slug}`} className={`blog-item reveal reveal-delay-${c + 1}`}>
-                  <div className="blog-thumb">
+                  <div className="blog-thumb" style={post.thumbnail ? undefined : { background: post.color }}>
                     {post.thumbnail && <img src={post.thumbnail} alt={post.title} />}
                   </div>
                   <div className="blog-caption">
