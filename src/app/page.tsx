@@ -1,17 +1,16 @@
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
-import WorkGrid from '@/components/WorkGrid'
-import ScrollToTop from '@/components/ScrollToTop'
+import HomeSlides from '@/components/home/HomeSlides'
 
-export default function WorkPage() {
+// Main — 3D 오브젝트 3장 슬라이드 (스크롤 1 → 2 → 3) 후 푸터
+export default function MainPage() {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', minHeight: '100vh' }}>
       <Header />
-      <main style={{ paddingTop: '80px', flex: 1 }}>
-        <WorkGrid />
+      <main style={{ flex: 1, paddingBottom: 0 }}>
+        <HomeSlides />
       </main>
       <Footer />
-      <ScrollToTop />
     </div>
   )
 }

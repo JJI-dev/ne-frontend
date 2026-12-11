@@ -1,0 +1,172 @@
+/* ──────────────────────────────────────────────────────────────
+   Rkgk — 시안 2296×1624 기준 (그림 간격 ≈ 0.9vw, 시작 ≈ 15vh)
+────────────────────────────────────────────────────────────── */
+.rk {
+  --rk-gap: clamp(10px, 0.9vw, 22px);
+  position: relative;
+  padding-top: clamp(88px, 10.5vh, 150px);   /* 헤더 바로 아래부터 */
+  font-family: var(--font-gm);
+  font-weight: 300;
+}
+
+.rk-grid {
+  display: grid;
+  grid-template-columns: repeat(20, minmax(0, 1fr));
+  grid-auto-rows: 4px;            /* masonry 행 단위 (RkgkGallery ROW와 같게) */
+  column-gap: var(--rk-gap);
+  row-gap: 0;
+  align-items: start;
+}
+.rk-cell { grid-column: span var(--span, 6); }
+
+.rk-item {
+  display: block; width: 100%;
+  padding: 0; border: 0; background: none; text-align: left; color: inherit;
+  cursor: pointer;
+}
+.rk-thumb {
+  display: block; width: 100%;
+  overflow: hidden;
+}
+.rk-thumb.is-ph { background: #eeeeee; }
+.rk-thumb img { width: 100%; height: auto; display: block; transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94); }   /* 원본 비율 그대로 */
+.rk-item:hover .rk-thumb img { transform: scale(1.03); }
+.rk-item:hover .rk-thumb.is-ph { background: #e6e6e6; }
+.rk-cap {
+  display: block;
+  padding: 0.75em 0.4em 0;
+  font-size: clamp(12px, 0.95vw, 15px);
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+  color: #222;
+}
+.rk-cell:first-child .rk-cap { padding-left: 1.9em; }
+.rk-empty { min-height: 50vh; display: flex; align-items: center; justify-content: center; color: #aaa; font-size: 14px; }
+
+/* ── 하단 카테고리 · 검색 (sticky: 목록 끝에서 함께 올라감) ── */
+.rk-bar {
+  position: sticky; bottom: 0; z-index: 40;
+  margin-top: clamp(60px, 10vh, 160px);
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 24px;
+  padding: 0 clamp(16px, 3.1vw, 72px) clamp(14px, 3.6vh, 64px) clamp(16px, 3.6vw, 82px);
+  pointer-events: none;
+}
+.rk-cats {
+  display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 0.3em;
+  font-size: var(--ne-cat-size);   /* Work · Blog와 같은 크기 */
+  pointer-events: auto;
+}
+.rk-cat {
+  font-family: var(--font-gm);
+  font-weight: 300;
+  font-size: inherit;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--ne-cat-off);
+  background: none; border: 0; padding: 0;
+  cursor: pointer; white-space: nowrap;
+  text-decoration: underline; text-decoration-color: transparent;
+  text-underline-offset: 0.12em; text-decoration-thickness: 0.05em;
+  transition: color 0.2s ease, text-decoration-color 0.2s ease;
+}
+.rk-cat:hover { color: var(--ne-cat-hover); }
+.rk-cat.is-active { color: var(--ne-cat-on); text-decoration-color: currentColor; }
+
+.rk-search { display: flex; align-items: center; gap: 12px; pointer-events: auto; flex-shrink: 0; }
+.rk-search input {
+  width: 0; opacity: 0;
+  border: 0; border-bottom: 1px solid #0a0a0a; border-radius: 0;
+  background: rgba(255, 255, 255, 0.92);
+  font: 300 15px/1.4 var(--font-gm); letter-spacing: -0.02em;
+  padding: 6px 2px; outline: none;
+  transition: width 0.45s cubic-bezier(0.7, 0, 0.2, 1), opacity 0.3s ease;
+}
+.rk-search.is-open input { width: clamp(140px, 16vw, 260px); opacity: 1; }
+.rk-search-btn { display: flex; padding: 0; background: none; border: 0; color: #0a0a0a; cursor: pointer; }
+.rk-search-btn svg { width: clamp(36px, 3.4vw, 60px); height: auto; transition: transform 0.3s ease; }
+.rk-search-btn:hover svg { transform: rotate(-12deg); }
+
+/* ── 팝업 ── */
+.rk-veil {
+  position: fixed; inset: 0; z-index: 300;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(255, 255, 255, 0.28);
+  cursor: zoom-out;
+}
+.rk-modal {
+  position: relative;
+  background: #eeeeee;               /* 그림이 뜨기 전 · 자리표시: 회색이 상자 전체 */
+  border: 1px solid #0a0a0a;
+  cursor: default;
+  overflow: hidden;
+  max-width: 90vw; max-height: 86vh;
+}
+.rk-modal.is-ph {                  /* 자리표시: 목록 박스와 같은 비율 */
+  --r: 1;
+  width: min(64vw, calc(78vh * var(--r)), 92vw);
+  aspect-ratio: var(--r);
+}
+.rk-modal-img {                      /* 원본 크기, 화면보다 크면 맞춤 */
+  display: block;
+  width: auto; height: auto;
+  max-width: calc(90vw - 2px); max-height: calc(86vh - 2px);
+}
+.rk-modal-ui { position: absolute; inset: 0; pointer-events: none; }
+.rk-modal-title {                    /* 그림 위에 겹침 — 어떤 그림 위에서도 읽히게 반전 */
+  position: absolute; left: 0; right: 0; top: 0; margin: 0;
+  display: flex; justify-content: space-between; gap: 12px;
+  padding: 14px 16px;
+  font: 300 13px/1.4 var(--font-gm); letter-spacing: -0.02em;
+  color: #fff; mix-blend-mode: difference;
+}
+.rk-modal-title span { opacity: 0.6; }
+.rk-modal-ui, .rk-modal-nav { position: absolute; inset: 0; pointer-events: none; }
+.rk-modal-ui button, .rk-modal-nav button { pointer-events: auto; }
+.rk-close {
+  position: absolute; left: 0; right: 0; bottom: clamp(14px, 3.2vh, 30px);
+  margin: 0 auto;
+  width: clamp(62px, 6.6vw, 96px);
+  padding: 0; border: 0; background: none; cursor: pointer;
+  color: #0a0a0a;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.rk-close-head { display: block; width: 100%; height: auto; }
+.rk-close span {
+  position: absolute; left: 0; right: 0; top: 58%;
+  transform: translateY(-50%);
+  color: #fff; font: 400 clamp(11px, 0.95vw, 15px)/1 'Poppins', var(--font-gm);
+  letter-spacing: 0.06em;
+}
+.rk-close:hover { transform: scale(1.08) rotate(-4deg); }
+
+.rk-nav {                            /* 메인 하단처럼 양옆 쥐 이모티콘 < :3 )~ */
+  position: absolute; bottom: clamp(22px, 4.4vh, 42px);
+  padding: 6px 8px; border: 0; background: none; cursor: pointer;
+  font: 300 clamp(20px, 1.9vw, 32px)/1 var(--font-gm); letter-spacing: 0.04em; color: #fff;
+  white-space: nowrap; user-select: none;
+  mix-blend-mode: difference;          /* 어떤 그림 위에서도 보이게 */
+  opacity: 0.75; transition: opacity 0.2s ease;
+}
+.rk-nav:hover { opacity: 1; }
+.rk-nav--prev { left: clamp(10px, 1.4vw, 22px); }
+.rk-nav--next { right: clamp(10px, 1.4vw, 22px); }
+.rk-nav-hop { display: inline-block; transform-origin: 50% 90%; }   /* 누르면 폴짝 (hopMouse) */
+.rk-nav-body { display: inline-block; }
+.rk-nav--prev .rk-nav-body { transform: scaleX(-1); }   /* 왼쪽 쥐는 뒤집어서 ~( Ɛ: > */
+
+@media (max-width: 768px) {
+  .rk { padding-top: 88px; }
+  .rk-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rk-cell { grid-column: span 1; }
+  .rk-cell:first-child .rk-cap { padding-left: 0.4em; }
+  .rk-bar {
+    padding: 28px 16px 16px;
+    align-items: center;
+    background: linear-gradient(to top, rgba(255, 255, 255, 0.96) 55%, rgba(255, 255, 255, 0));
+  }
+  .rk-cats { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .rk-cats::-webkit-scrollbar { display: none; }
+  .rk-search-btn svg { width: 32px; }
+  .rk-search.is-open input { width: 120px; }
+  .rk-modal.is-ph { width: min(92vw, calc(70vh * var(--r))); }
+}

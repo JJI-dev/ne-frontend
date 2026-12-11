@@ -1,0 +1,89 @@
+/* ──────────────────────────────────────────────────────────────
+   Contact — 시안 1700×2170 기준
+────────────────────────────────────────────────────────────── */
+.ct {
+  --vh: 1vh;
+  font-family: var(--font-gm);
+  font-weight: 300;
+  color: #0a0a0a;
+  letter-spacing: -0.03em;
+}
+@supports (height: 1svh) { .ct { --vh: 1svh; } }
+
+/* 고정 구간: 문구가 헤드 아래쪽 → 헤드를 가로질러 위로 */
+.ct-stage { height: 175vh; }
+.ct-pin { position: sticky; top: 0; height: 100vh; overflow: hidden; }
+@supports (height: 1svh) { .ct-pin { height: 100svh; } }
+
+.ct-talk {
+  position: absolute; z-index: 4; left: 5.9vw; top: calc(var(--vh) * 30);
+  margin: 0;
+  font-weight: 300; font-size: clamp(40px, 5.6vw, 110px); line-height: 1; letter-spacing: -0.04em;
+  white-space: nowrap; pointer-events: none;
+}
+
+.ct-head {
+  position: absolute; z-index: 1;
+  left: 48.6vw; top: calc(var(--vh) * 4);
+  width: min(56vw, calc(var(--vh) * 92)); aspect-ratio: 1;
+  transform: translateX(-50%);
+}
+.ct-head .three-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; outline: none; }
+
+.ct-msg {
+  position: absolute; z-index: 3; left: 49.7vw; top: calc(var(--vh) * 64);
+  pointer-events: none;
+}
+.ct-msg-text {
+  margin: 0;
+  font-size: clamp(18px, 2.6vw, 48px);
+  line-height: 1.34;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+}
+.ct-msg-inv { position: absolute; inset: 0; color: #fff; }
+
+/* Email · Social (Fira Code) */
+.ct-info { padding: clamp(80px, 14vh, 200px) 0 0; }
+.ct-dl {
+  /* 시안: 라벨 오른쪽 끝 ≈ 화면 66.5% */
+  display: grid; grid-template-columns: calc(66.5vw - 0.35em) auto; column-gap: 0.7em; row-gap: 1.1em;
+  margin: 0;
+  font-family: var(--font-mono); font-weight: 400;
+  font-size: clamp(15px, 1.75vw, 30px); line-height: 1.45; letter-spacing: 0;
+}
+.ct-dl dt { text-align: right; }
+.ct-dl dd { margin: 0; display: flex; align-items: baseline; gap: 0.8em; }
+.ct-socials { flex-direction: column; align-items: flex-start !important; gap: 0.1em !important; }
+.ct-link {
+  font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer;
+  text-decoration: underline; text-underline-offset: 0.18em; text-decoration-thickness: 1px;
+  transition: color 0.2s ease;
+}
+.ct-link:hover { color: var(--pink, #ffb5c2); }
+.ct-copied { font-size: 0.6em; color: #ff8fa3; opacity: 0; transform: translateY(4px); transition: opacity 0.25s ease, transform 0.25s ease; }
+.ct-copied.is-on { opacity: 1; transform: none; }
+
+/* Project Request */
+.ct-req { display: flex; justify-content: center; padding: clamp(140px, 30vh, 420px) 20px clamp(80px, 16vh, 220px); }
+.ct-req-link {
+  font-size: clamp(32px, 4.3vw, 84px); line-height: 1.1; letter-spacing: -0.04em;
+  color: #0a0a0a;
+  border-bottom: 2px solid #0a0a0a;
+  padding: 0 0.04em 0.06em;
+  display: inline-flex; align-items: baseline; gap: 0.18em;
+}
+/* 요술봉 아이콘: 글자 줄 안에서는 0.9em 자리만 차지하고, 3D 캔버스는 그보다 크게 겹쳐서 반짝이가 잘리지 않게 */
+.ct-req-wand { position: relative; display: inline-block; width: 1.05em; height: 1em; align-self: center; pointer-events: none; }
+.ct-req-wand-3d { position: absolute; left: 50%; top: 50%; width: 2.6em; height: 2.6em; transform: translate(-50%, -52%); }
+.ct-req-wand-3d .three-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+@media (max-width: 768px) {
+  .ct-stage { height: 165vh; }
+  .ct-talk { left: 20px; top: calc(var(--vh) * 14); font-size: 40px; }
+  .ct-head { left: 50%; top: calc(var(--vh) * 18); width: min(100vw, calc(var(--vh) * 60)); }
+  .ct-msg { left: 20px; top: calc(var(--vh) * 64); }
+  .ct-msg-text { font-size: clamp(16px, 4.8vw, 22px); }
+  .ct-dl { grid-template-columns: auto auto; margin: 0 20px; }
+  .ct-req { padding-top: 120px; }
+}

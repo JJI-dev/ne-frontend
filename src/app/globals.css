@@ -2,6 +2,8 @@
 @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap'); 
 /* @import url('https://api.fontshare.com/v2/css?f=panchang@200,300,400,500,600,700,800&display=swap'); */
 @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
+/* Fira Code — SIL OFL 1.1 (상업적 사용 · 웹폰트 사용 가능). Contact의 Email · Social 라벨 */
+@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&display=swap');
 @import "tailwindcss";
 
 
@@ -9,6 +11,29 @@
   box-sizing: border-box;
   margin: 0;
   padding: 0;
+}
+
+/* ── G마켓 산스 (Light · Medium · Bold) — 메인 · Work 카테고리 · Rkgk · About · Contact ── */
+@font-face {
+  font-family: 'GmarketSans';
+  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansLight.woff') format('woff');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'GmarketSans';
+  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansMedium.woff') format('woff');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'GmarketSans';
+  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansBold.woff') format('woff');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
 }
 
 :root {
@@ -20,16 +45,44 @@
   --gray-600: #666666;
   --tracking: -0.04em;
   --px: clamp(24px, 4vw, 48px);
-  --font-display: 'Panchang', 'Noto Sans KR', sans-serif;
-  --font-body: 'Pretendard', 'Noto Sans KR', sans-serif;
+  --font-display: 'Satoshi', 'Panchang', 'Noto Sans KR', sans-serif;
+  --font-body: 'Satoshi', 'Pretendard', 'Noto Sans KR', sans-serif;   /* 영문은 Satoshi, 한글은 Pretendard */
   /* 공통 토큰 */
   --logo-h: 20px;
+  --header-h: 80px;
+  --font-nav: 'Satoshi', 'Poppins', 'Pretendard', sans-serif;        /* 헤더 메뉴 */
+  --font-category: 'Satoshi', 'GmarketSans', 'Pretendard', sans-serif;  /* Work·Blog 카테고리 메뉴 */
   --ham-h: 20px;
   --footer-clip-h: clamp(80px, 7vw, 130px);
   --footer-clip-ty: -10%;
+  /* 새 화면(메인 · Work 카테고리 · Rkgk · About · Contact) 폰트 */
+  --font-gm: 'GmarketSans', 'Pretendard', sans-serif;
+  --font-mono: 'Fira Code', ui-monospace, monospace;
+  --pink: #ffb5c2;
+  /* 헤더 좌우 여백 — JJI 헤더(--px: clamp(12px, 1.6vw, 24px))와 동일 */
+  --head-px: clamp(12px, 1.6vw, 24px);
+  /* Work · Rkgk · Blog 카테고리 공통 (Gmarket Sans Light, 크기 동일) */
+  --ne-cat-size: clamp(32px, 4.2vw, 64px);
+  --ne-cat-off: #dcdcdc;      /* 선택 안 됨 */
+  --ne-cat-hover: #a8a8a8;
+  --ne-cat-on: #0a0a0a;       /* 선택됨 + 밑줄 */
+}
+@media (max-width: 768px) { :root { --ne-cat-size: 28px; } }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 96px;
+  scrollbar-gutter: stable;
+}
+::selection {
+  background: var(--black);
+  color: var(--white);
 }
 
-html { scroll-behavior: smooth; }
+::-moz-selection {
+  background: var(--black);
+  color: var(--white);
+}
 .p { font-size: 16px; line-height: 1.85; letter-spacing: -0.01em; color: #333; margin-bottom: 24px; }
 .h2 { font-size: 22px; font-weight: 700; margin: 40px 0 16px; letter-spacing: -0.03em; }
 .h3 { font-size: 18px; font-weight: 600; margin: 32px 0 12px; letter-spacing: -0.03em; }
@@ -51,17 +104,21 @@ html { scroll-behavior: smooth; }
   transition: background 0.2s ease;
 }
 .nav-logo-inner:hover { background: rgba(0, 0, 0, 0.06); }
+/* 로고 주변을 살짝 빗나가게 눌러도 Home으로 (원 바깥 10px까지 누름 영역) */
+.nav-logo-inner { position: relative; pointer-events: auto; }
+.nav-logo-inner::after { content: ''; position: absolute; inset: -10px; border-radius: 50%; }
 
-/* ── Custom Scrollbar ── */
-::-webkit-scrollbar { width: 4px; height: 4px; }
+/* ── 스크롤바 (itddaa 참고: 검정 · 둥근 끝, 두께 10px) — ne · mo · jji · space · career 공통 ──
+   ※ Chrome 121+는 scrollbar-width/scrollbar-color가 있으면 ::-webkit-scrollbar를 무시하므로
+     표준 속성은 ::-webkit-scrollbar를 모르는 브라우저(Firefox)에만 적용 */
+::-webkit-scrollbar { width: 10px; height: 10px; }
 ::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb {
-  background: rgba(0, 0, 0, 0.15);
-  border-radius: 100px;
-}
-::-webkit-scrollbar-thumb:hover { background: rgba(0, 0, 0, 0.4); }
+::-webkit-scrollbar-thumb { background: #0a0a0a; border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: #333; }
 ::-webkit-scrollbar-corner { background: transparent; }
-* { scrollbar-width: thin; scrollbar-color: rgba(0,0,0,0.15) transparent; }
+@supports not selector(::-webkit-scrollbar) {
+  html { scrollbar-color: #0a0a0a transparent; }
+}
 
 body {
   font-family: var(--font-body);
@@ -104,41 +161,40 @@ button { background: none; border: none; font-family: inherit; cursor: none; }
   transition: width 0.3s ease, height 0.3s ease, border-color 0.15s;
 }
 
-/* ── Work grid hover ── */
-.work-item {
-  overflow: hidden;
-  position: relative;
-}
-.work-item-inner {
-  width: 100%;
-  height: 100%;
-  transition: transform 0.55s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-}
-.work-item:hover .work-item-inner {
-  transform: scale(1.04);
-}
-.work-item-overlay {
-  position: absolute;
-  bottom: 0; left: 0; right: 0;
-  padding: 72px 20px 20px;
-  background: linear-gradient(to top, rgba(0,0,0,0.88) 0%, transparent 100%);
-}
-
-/* ── Scroll reveal animations ── */
+/* ── Scroll reveal animations (전역: ScrollReveal 컴포넌트가 .visible 부여) ── */
 .reveal {
   opacity: 0;
-  transform: translateY(28px);
-  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
-              transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translate3d(0, 36px, 0);
+  filter: blur(6px);
+  transition:
+    opacity 1.2s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 1.2s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
 }
 .reveal.visible {
   opacity: 1;
-  transform: translateY(0);
+  transform: translate3d(0, 0, 0);
+  filter: blur(0);
 }
-.reveal-delay-1 { transition-delay: 0.1s; }
-.reveal-delay-2 { transition-delay: 0.2s; }
-.reveal-delay-3 { transition-delay: 0.3s; }
-.reveal-delay-4 { transition-delay: 0.4s; }
+.reveal-delay-1 { transition-delay: 0.05s; }
+.reveal-delay-2 { transition-delay: 0.15s; }
+.reveal-delay-3 { transition-delay: 0.25s; }
+.reveal-delay-4 { transition-delay: 0.35s; }
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal,
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    transition: none;
+  }
+}
 
 
 /* 제목 스타일 (필요시) */
@@ -151,12 +207,8 @@ main {
 }
 
 /* ── Responsive ── */
-@media (max-width: 900px) {
-  .work-grid { grid-template-columns: repeat(2, 1fr) !important; }
-}
 @media (max-width: 480px) {
-  .work-grid { grid-template-columns: 1fr !important; }
-  :root { --px: 20px; }
+  :root { --px: 20px; --head-px: 16px; }   /* 헤더: JJI와 동일하게 480px 이하 16px */
 }
 /* --- 이미지 그리드 및 섹션 --- */
 .section { margin-bottom: 48px; }
@@ -212,3 +264,156 @@ main {
 
 @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 @keyframes zoomIn { from { transform: scale(0.95); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+/* ── 쥐 이모티콘 < :3 )~ (MouseEmoticon) — 꼬리 SVG를 '~' 글자 자리 · 크기에 맞춤 ── */
+.emo { white-space: nowrap; }
+.emo-tail { display: inline-block; width: 0.567em; height: 0.5em; vertical-align: 0.07em; overflow: visible; }
+
+/* ── 사이트 헤더 (텍스트 내비) — 기존 헤더 높이/여백(20px 28px, 로고 40px 원) 유지 ── */
+.site-header {
+  position: fixed; top: 0; left: 0; right: 0;
+  /* 목록 · Rkgk 팝업(300) · Work 검색(200)보다 위 → 그림이 겹쳐도 로고 · 메뉴가 우선
+     (첫 로딩 화면 9999, Work 상세 사진 크게 보기는 그대로 헤더 위) */
+  z-index: 400;
+  height: var(--header-h);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 var(--head-px);   /* JJI 헤더와 동일: 로고 40px 원, 좌우 clamp(12px, 1.6vw, 24px), 세로 가운데 40px */
+  background: transparent;   /* 공용 헤더 투명 */
+  pointer-events: none;      /* 빈 띠는 아래 목록 클릭 통과, 로고 · 메뉴만 누름 */
+}
+.site-header-nav {
+  pointer-events: auto;
+  display: flex; flex-direction: column; align-items: flex-end;
+  font-family: var(--font-nav);
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+}
+.site-header-row { display: flex; gap: 0.45em; white-space: nowrap; }
+.site-header-link {
+  color: #c4c4c4;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+.site-header-link:hover { color: var(--gray-600); }
+.site-header-link.is-active {
+  color: var(--black);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+
+/* ── Blog 목록 (지그재그) ── */
+.blog-top-spacer { height: clamp(32px, 6vw, 110px); }
+.blog-bar {
+  position: sticky;
+  top: var(--header-h);
+  z-index: 40;
+  background: transparent;   /* 스크롤 시 목록 위에 겹쳐 보이게 */
+  pointer-events: none;      /* 빈 영역은 아래 목록 클릭 통과 */
+  display: flex; align-items: center; justify-content: space-between; gap: 24px;
+  padding: clamp(12px, 1.4vw, 24px) var(--px) clamp(24px, 3.4vw, 60px);
+}
+/* 카테고리: Rkgk와 같은 두께(Gmarket Sans Light) · 크기 · 선택/비선택 색 · 밑줄 */
+.blog-categories {
+  display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 0.3em;
+  font-size: var(--ne-cat-size);
+  pointer-events: auto;
+}
+.blog-category {
+  font-family: var(--font-gm);
+  font-weight: 300;
+  font-size: inherit;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--ne-cat-off);
+  background: none; border: none; padding: 0;
+  cursor: pointer; user-select: none; white-space: nowrap;
+  text-decoration: underline; text-decoration-color: transparent;
+  text-underline-offset: 0.12em; text-decoration-thickness: 0.05em;
+  transition: color 0.2s ease, text-decoration-color 0.2s ease;
+}
+.blog-category:hover { color: var(--ne-cat-hover); }
+.blog-category.is-active { color: var(--ne-cat-on); text-decoration-color: currentColor; }
+.blog-search { display: flex; align-items: center; gap: 12px; flex-shrink: 0; pointer-events: auto; }
+.blog-search input {
+  width: clamp(140px, 18vw, 280px);
+  border: none; border-bottom: 1px solid var(--black);
+  font-family: var(--font-body); font-size: 15px;
+  padding: 6px 2px; outline: none; background: rgba(255,255,255,0.9);
+}
+.blog-search button { padding: 4px; display: flex; }
+
+.blog-grid { display: grid; grid-template-columns: repeat(3, 1fr); padding-bottom: 80px; }
+.blog-col { display: flex; flex-direction: column; min-width: 0; }
+.blog-col.is-offset { padding-top: clamp(40px, 8.3vw, 160px); }   /* 가운데 열 지그재그 */
+.blog-item { display: block; color: inherit; text-decoration: none; }
+.blog-thumb { aspect-ratio: 4 / 5; background: #efefef; overflow: hidden; }
+.blog-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.55s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+.blog-item:hover .blog-thumb img { transform: scale(1.04); }
+.blog-caption {
+  height: clamp(72px, 12.2vw, 220px);
+  padding: clamp(10px, 1.1vw, 20px) clamp(16px, 2.1vw, 40px);
+  font-family: var(--font-body);
+  font-size: clamp(13px, 1.1vw, 17px);
+  line-height: 1.5;
+  color: var(--black);
+}
+.blog-caption .num { margin-right: 0.6em; }
+.blog-empty { padding: 120px var(--px); text-align: center; color: var(--gray-400); font-size: 14px; }
+
+@media (max-width: 900px) {
+  .blog-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 480px) {
+  .blog-grid { grid-template-columns: 1fr; }
+  .blog-col.is-offset { padding-top: 0; }
+  .blog-bar { align-items: flex-start; }
+}
+
+/* ── @jji/ui PostDetail (Blog 상세) — ne 톤: 흑백 ── */
+.jji-pd {
+  --jji-accent: var(--black);
+  --jji-pd-category-color: var(--gray-400);
+  --jji-pd-category-font: var(--font-category);
+  --jji-pd-radius: 0px;
+}
+.jji-pd .jji-pd-category { font-size: 13px; text-transform: none; }
+
+/* About 고정 구간 · Rkgk 목록에서는 @jji/ui Top 버튼 숨김 (useHideTopButton) */
+html.ne-hide-top .top-btn { opacity: 0 !important; pointer-events: none !important; }
+
+/* ── @jji/ui CategoryGrid — ne Work 전용 조정 (mo Blog 등 다른 사이트엔 영향 없음) ──
+   - 카테고리: Gmarket Sans Light 64px
+   - 목록: 위 여백 없이 맨 위(헤더 밑)부터 시작 → 카테고리가 타일 위에 겹침
+   - 검색 버튼: 오른쪽 대신 카테고리 '.' 바로 아래 */
+.ne-work .jji-cg {
+  --jji-cg-font: var(--font-gm);
+  --jji-cg-size: var(--ne-cat-size);
+  --jji-cg-color: var(--ne-cat-off);
+  --jji-cg-active: var(--ne-cat-on);
+  --jji-cg-grid-top: 0px;
+  --jji-cg-search-top: calc(var(--_cat-top) + var(--cat-count, 7) * var(--jji-cg-size) * 1.28 + 10px);
+}
+.ne-work .jji-cg-category { font-weight: 300; letter-spacing: -0.02em; font-size: var(--ne-cat-size); text-underline-offset: 0.12em; text-decoration-thickness: 0.05em; }   /* 모바일 포함 Rkgk · Blog와 같은 크기 */
+.ne-work .jji-cg-category:hover { color: var(--ne-cat-hover); }
+.ne-work .jji-cg-category.is-active { color: var(--ne-cat-on); }
+.ne-work .jji-cg-rail--right { right: auto; left: var(--_px); }
+.ne-work .jji-cg-search-btn { padding: 4px 0; }
+/* 돋보기: Rkgk와 같은 얇은 원형 돋보기 (ne-icons SearchGlyph와 같은 모양 · 크기) */
+.ne-work .jji-cg-search-btn svg { display: none; }
+.ne-work .jji-cg-search-btn::before {
+  content: '';
+  display: block;
+  width: clamp(36px, 3.4vw, 60px); aspect-ratio: 1;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round'%3E%3Ccircle cx='21' cy='21' r='17'/%3E%3Cpath d='M34 34.5L40 40'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round'%3E%3Ccircle cx='21' cy='21' r='17'/%3E%3Cpath d='M34 34.5L40 40'/%3E%3C/svg%3E") center / contain no-repeat;
+  transition: transform 0.3s ease;
+}
+.ne-work .jji-cg-search-btn:hover::before { transform: rotate(-12deg); }
+@media (max-width: 768px) {
+  .ne-work .jji-cg-rail--right { justify-content: flex-start; padding-top: 4px; }
+}

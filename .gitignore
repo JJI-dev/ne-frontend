@@ -77,3 +77,6 @@ logs/
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# macOS 폴더 아이콘 파일
+Icon?

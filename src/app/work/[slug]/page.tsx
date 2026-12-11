@@ -1,33 +1,84 @@
-import fs from 'fs'
+import fs from 'fs/promises'
 import path from 'path'
 import matter from 'gray-matter'
 import { MDXRemote } from 'next-mdx-remote/rsc'
+import type { Metadata } from 'next'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import WorkDetailClient from './WorkDetailClient'
-import { getWork, getAllWorkIds } from '../data/work-content'
+import { getWorkBySlug, getAllWorkSlugs } from '../data/work-content'
 import { notFound } from 'next/navigation'
 
 export function generateStaticParams() {
-  return getAllWorkIds()
+  return getAllWorkSlugs()
 }
 
-export default async function WorkDetailPage({ params }: { params: { id: string } }) {
-  const { id } = params
-  const project = getWork(id)
+export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
+  const { slug } = params
+  const project = getWorkBySlug(slug)
+
+  if (!project) {
+    return {
+      title: 'Work Not Found | JJI-NE',
+    }
+  }
+
+  const title = project?.title || 'JJI-NE'
+  const description = project?.firstImpression || project?.excerpt || project?.description || 'JJI-NE Portfolio Work'
+  const cover = project?.coverUrl || project?.thumbnail
+  const ogImage = cover
+    ? (cover.startsWith('http') ? cover : `https://ne.jji.kr${cover}`)
+    : undefined
+
+  return {
+    title,
+    description,
+    alternates: {
+      canonical: `https://ne.jji.kr/work/${project.slug}`,
+    },
+    openGraph: {
+      title,
+      description,
+      url: `https://ne.jji.kr/work/${project.slug}`,
+      images: ogImage ? [{ url: ogImage }] : undefined,
+      type: 'article',
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description,
+      images: ogImage ? [ogImage] : undefined,
+    },
+  }
+}
+
+export default async function WorkDetailPage({ params }: { params: { slug: string } }) {
+  const { slug } = params
+  const project = getWorkBySlug(slug)
   if (!project) notFound()
 
-  const filePath = path.join(process.cwd(), 'content/works', `${id}.mdx`)
+  const worksDir = path.resolve('content/works')
+  const slugFilePath = path.join(worksDir, `${project.slug}.mdx`)
+  const idFilePath = path.join(worksDir, `${project.id}.mdx`)
   let mdxContent = ''
+  const candidatePaths = [slugFilePath, idFilePath]
 
   try {
-    const file = fs.readFileSync(filePath, 'utf8')
-    const { content } = matter(file)
-    mdxContent = content
+    for (const filePath of candidatePaths) {
+      try {
+        const file = await fs.readFile(filePath, 'utf8')
+        const { content } = matter(file)
+        mdxContent = content
+        break
+      } catch {
+        // Try next candidate path.
+      }
+    }
+    if (!mdxContent) throw new Error('MDX file not found')
   } catch (e) {
     // ✨ ne.jji.kr 에 맞춰 수정한 에러 화면 (스타일은 인라인으로)
     return (
-      <div style={{ display: 'flex', flexDirection: 'column' }}>
+      <div style={{ display: 'flex', flexDirection: 'column', minHeight: '100vh' }}>
         <Header />
         <main style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', minHeight: '70vh', textAlign: 'center', padding: '0 var(--px)' }}>
           <div style={{ width: '64px', height: '64px', borderRadius: '50%', background: 'var(--gray-100)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '24px' }}>
@@ -43,7 +94,7 @@ export default async function WorkDetailPage({ params }: { params: { id: string 
           <p style={{ color: 'var(--gray-400)', fontSize: '15px', lineHeight: '1.6', marginBottom: '32px' }}>
             열심히 작성 중이거나 경로가 잘못된 것 같아요.<br />
             <code style={{ fontSize: '12px', background: 'var(--gray-100)', padding: '4px 8px', borderRadius: '6px', marginTop: '12px', display: 'inline-block', color: 'var(--gray-600)' }}>
-              content/works/{id}.mdx
+              content/works/{project.slug}.mdx or content/works/{project.id}.mdx
             </code>
           </p>
           <a href="/work" style={{ display: 'inline-block', padding: '12px 24px', background: 'var(--black)', color: '#fff', borderRadius: '100px', fontSize: '14px', fontWeight: 600 }}>
@@ -74,9 +125,9 @@ export default async function WorkDetailPage({ params }: { params: { id: string 
   }
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column' }}>
+    <div style={{ display: 'flex', flexDirection: 'column', minHeight: '100vh' }}>
       <Header />
-      <main style={{ paddingTop: '80px' }}>
+      <main style={{ flex: 1, paddingTop: 'var(--header-h)', paddingBottom: 0 }}>
         <WorkDetailClient work={project}>
           <MDXRemote source={mdxContent} components={components} />
         </WorkDetailClient>

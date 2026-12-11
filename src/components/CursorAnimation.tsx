@@ -65,7 +65,7 @@ export default function CursorAnimation() {
 
     // 호버 대상 크기 변화
     const addHoverListeners = () => {
-      document.querySelectorAll<Element>('a, button, [role="button"], .work-item').forEach(el => {
+      document.querySelectorAll<Element>('a, button, [role="button"], .work-item, .jji-tile').forEach(el => {
         if (el.getAttribute('data-cursor-listener')) return
         el.setAttribute('data-cursor-listener', '1')
         el.addEventListener('mouseenter', () => setSize(true))

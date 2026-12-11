@@ -1,9 +1,9 @@
 'use client'
 
-import { useState } from 'react'
 import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 
-/* ── 아이콘 ── */
+/* 로고 (Header.tsx와 동일 path) */
 const LogoSVG = () => (
   <svg style={{ height: 'var(--logo-h, 20px)', width: 'auto', display: 'block' }} viewBox="0 0 107 67" fill="none" xmlns="http://www.w3.org/2000/svg">
     <path d="M28.0831 37.8998C27.3803 38.1933 26.2398 38.1938 21.8673 37.3204C19.2958 36.8067 14.8826 36.0369 12.2049 35.4698C7.49817 34.4731 6.55574 33.4429 5.5403 32.4422C4.6659 31.5804 3.87078 28.8889 3.23539 26.5626C2.83302 25.0895 3.00242 23.67 3.319 21.9061C3.55532 20.5894 4.18176 18.4554 4.67927 16.9116C5.47065 14.4557 6.25665 13.2037 6.83065 12.3718C7.51516 11.3798 8.95755 9.96557 11.4351 8.0389C12.8493 6.93917 14.8725 5.91338 16.3891 5.16269C18.8643 3.93758 20.5833 3.54078 22.2373 3.28163C24.7552 2.88714 27.0833 2.97955 28.6307 3.12426C30.1962 3.27066 31.8955 3.86453 33.7203 4.43638C37.1424 5.50884 39.2811 6.67545 40.3723 7.45089C41.7436 8.42541 42.9618 11.3104 43.9898 13.8119C44.4587 14.9531 44.4694 16.1015 44.4802 17.9809C44.5013 21.6777 44.3366 24.3178 44.2596 24.8655C44.2044 25.4133 44.1164 25.9457 43.9845 26.4058C43.9181 26.6135 43.8526 26.7688 43.3224 27.104" stroke="black" strokeWidth="4" strokeLinecap="round"/>
@@ -15,192 +15,52 @@ const LogoSVG = () => (
   </svg>
 )
 
-const HamburgerIcon = () => (
-  <svg style={{ height: 'var(--ham-h, 20px)', width: 'auto', display: 'block' }} viewBox="0 0 22 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <line x1="1" y1="2"  x2="21" y2="2"  stroke="black" strokeWidth="1.5" strokeLinecap="round"/>
-    <line x1="1" y1="10" x2="21" y2="10" stroke="black" strokeWidth="1.5" strokeLinecap="round"/>
-    <line x1="1" y1="18" x2="21" y2="18" stroke="black" strokeWidth="1.5" strokeLinecap="round"/>
-  </svg>
-)
+type NavItem = { label: string; href: string; external?: boolean }
 
-const CloseIcon = () => (
-  <svg style={{ height: 'var(--ham-h, 20px)', width: 'auto', display: 'block' }} viewBox="0 0 22 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <line x1="2" y1="2"  x2="20" y2="18" stroke="white" strokeWidth="1.5" strokeLinecap="round"/>
-    <line x1="2" y1="18" x2="20" y2="2"  stroke="white" strokeWidth="1.5" strokeLinecap="round"/>
-  </svg>
-)
-
-const FONT_SIZE = 'clamp(26px, 3.8vw, 46px)'
-
-/*
-  NavLink 핵심 구조:
-  - <a> 태그를 display:block 으로 → 패널 전체 너비 차지
-  - 언더라인은 <a> 바깥 별도 <div>로 분리 → 텍스트 길이 무관하게 항상 full-width
-  - 호버 시에만 색상 + 언더라인 표시 (active 상태 없음)
-*/
-function NavLink({ label, href, onClick }: {
-  label: string
-  href: string
-  onClick: () => void
-}) {
-  const [hovered, setHovered] = useState(false)
-  const lines = label.split('\n')
-
-  return (
-    <div
-      style={{ position: 'relative' }}
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
-    >
-      {/* 링크 텍스트 */}
-      <Link
-        href={href}
-        onClick={onClick}
-        style={{
-          display: 'block',
-          textDecoration: 'none',
-          color: hovered ? '#ffffff' : '#444444',
-          transition: 'color 0.2s ease',
-        }}
-      >
-        {lines.map((line, i) => (
-          // 각 줄을 relative 컨테이너로 감싸서 줄마다 언더라인
-          <span key={i} style={{
-            display: 'block',
-            position: 'relative',
-            paddingBottom: '6px',
-            marginBottom: i < lines.length - 1 ? '2px' : '0',
-          }}>
-            <span style={{
-              display: 'block',
-              fontFamily: 'var(--font-display)',
-              fontWeight: 700,
-              fontSize: FONT_SIZE,
-              letterSpacing: '0.02em',
-              lineHeight: 1.15,
-            }}>
-              {line}
-            </span>
-            {/* 각 줄 아래 언더라인 */}
-            <span style={{
-              position: 'absolute',
-              bottom: 0,
-              left: 0,
-              right: 0,
-              height: '1px',
-              background: '#ffffff',
-              display: 'block',
-              transformOrigin: 'left center',
-              transform: hovered ? 'scaleX(1)' : 'scaleX(0)',
-              transition: `transform 0.28s ease ${i * 0.06}s`, // 순서대로 약간 딜레이
-            }} />
-          </span>
-        ))}
-      </Link>
-    </div>
-  )
-}
-
-const navLinks = [
-  { label: 'WORK', href: '/' },
-  { label: 'ABOUT', href: '/about' },
-  { label: 'PROJECT\nREQUEST', href: 'https://req.jji.kr' },
-  { label: 'CONTACT', href: 'mailto:contact@jji.kr' },
+/* 사진 기준 2줄 배치 */
+const NAV_ROWS: NavItem[][] = [
+  [
+    { label: 'Work', href: '/work' },
+    { label: 'Rkgk', href: '/rkgk' },
+    { label: 'Blog', href: '/blog' },
+    { label: 'About', href: '/about' },
+  ],
+  [
+    { label: 'Contact', href: '/contact' },
+    { label: 'Project Request', href: 'https://req.jji.kr', external: true },
+  ],
 ]
 
 export default function Header() {
-  const [open, setOpen] = useState(false)
+  const pathname = usePathname() || ''
 
   return (
-    <>
-      {/* ── 헤더 바 ── */}
-      <header style={{
-        position: 'fixed', top: 0, left: 0, right: 0,
-        zIndex: 100,
-        display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-        padding: '20px 28px',
-        background: 'rgba(255,255,255,0.95)',
-        backdropFilter: 'blur(8px)',
-        WebkitBackdropFilter: 'blur(8px)',
-      }}>
-        <Link href="/" aria-label="Home" className="nav-logo-inner">
-          <LogoSVG />
-        </Link>
-        {!open && (
-          <button onClick={() => setOpen(true)} aria-label="메뉴 열기"
-            style={{ padding: '10px 6px', display: 'flex', alignItems: 'center' }}>
-            <HamburgerIcon />
-          </button>
-        )}
-      </header>
+    <header className="site-header">
+      <Link href="/" aria-label="Home" className="nav-logo-inner">
+        <LogoSVG />
+      </Link>
 
-      {/*
-        X 버튼 — 완전 독립 fixed
-        cursor: none 글로벌인데 이 버튼 위에서는 흰색 커서링으로 보여야 하므로
-        CursorAnimation이 nav panel 감지해서 처리
-      */}
-      {open && (
-        <button
-          onClick={() => setOpen(false)}
-          aria-label="메뉴 닫기" data-cursor-dark="true"
-          style={{
-            position: 'fixed',
-            top: '20px',
-            right: '28px',
-            zIndex: 201,
-            padding: '4px',
-            display: 'flex',
-            alignItems: 'center',
-            background: 'none',
-            border: 'none',
-          }}
-        >
-          <CloseIcon />
-        </button>
-      )}
-
-      {/* 백드롭 */}
-      {open && (
-        <div onClick={() => setOpen(false)}
-          style={{ position: 'fixed', inset: 0, zIndex: 148 }} />
-      )}
-
-      {/* ── Nav 패널 ── */}
-      <nav
-        id="nav-overlay-panel"
-        style={{
-          position: 'fixed', top: 0, right: 0,
-          width: 'min(520px, 92vw)', height: '100vh',
-          background: '#0a0a0a',
-          zIndex: 150,
-          display: 'flex', flexDirection: 'column', justifyContent: 'center',
-          padding: '80px 64px',
-          transform: open ? 'translateX(0)' : 'translateX(110%)',
-          transition: 'transform 0.45s cubic-bezier(0.77, 0, 0.175, 1)',
-        }}
-      >
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-          {navLinks.map(({ label, href }) => (
-            <NavLink key={label} label={label} href={href} onClick={() => setOpen(false)} />
-          ))}
-        </div>
-
-        {/* 소셜 */}
-        <div style={{ marginTop: '64px', display: 'flex', gap: '24px' }}>
-          {[
-            { href: 'https://x.com/jji__ne', label: 'Twitter', d: 'M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.748l7.73-8.835L1.254 2.25H8.08l4.258 5.622L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117L17.083 19.77z' },
-            { href: 'https://www.instagram.com/jji_ne_', label: 'Instagram', d: 'M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z' },
-          ].map(({ href, label, d }) => (
-            <a key={label} href={href} target="_blank" rel="noopener noreferrer"
-              style={{ color: '#555', transition: 'color 0.2s', display: 'flex' }}
-              onMouseEnter={e => (e.currentTarget as HTMLElement).style.color = '#fff'}
-              onMouseLeave={e => (e.currentTarget as HTMLElement).style.color = '#555'}
-            >
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d={d}/></svg>
-            </a>
-          ))}
-        </div>
+      <nav className="site-header-nav" aria-label="주요 메뉴">
+        {NAV_ROWS.map((row, r) => (
+          <div key={r} className="site-header-row">
+            {row.map((item, i) => {
+              const active = !item.external && (pathname === item.href || pathname.startsWith(item.href + '/'))
+              // 사진 기준: 각 행의 마지막 항목만 콤마 없음
+              const text = i === row.length - 1 ? item.label : `${item.label},`
+              const props = {
+                className: `site-header-link${active ? ' is-active' : ''}`,
+                'aria-current': active ? ('page' as const) : undefined,
+              }
+              return item.external ? (
+                <a key={item.label} href={item.href} target={item.href.startsWith('http') ? '_blank' : undefined}
+                  rel="noopener noreferrer" {...props}>{text}</a>
+              ) : (
+                <Link key={item.label} href={item.href} {...props}>{text}</Link>
+              )
+            })}
+          </div>
+        ))}
       </nav>
-    </>
+    </header>
   )
 }

@@ -95,7 +95,7 @@ export default function SpotlightSearch({ open, onClose }: Props) {
           ) : results.map(p => (
             <div
               key={p.id}
-              onClick={() => { onClose(); router.push(`/project/${p.id}`) }}
+              onClick={() => { onClose(); router.push(`/work/${p.slug}`) }}
               style={{ display: 'flex', alignItems: 'center', gap: '16px', padding: '14px 24px', cursor: 'pointer', transition: 'background 0.15s' }}
               onMouseEnter={e => (e.currentTarget as HTMLElement).style.background = 'var(--gray-100)'}
               onMouseLeave={e => (e.currentTarget as HTMLElement).style.background = 'transparent'}

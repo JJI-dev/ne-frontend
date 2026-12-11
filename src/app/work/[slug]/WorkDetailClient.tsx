@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
+import { RevealScope } from '@jji/ui'
 import { Work } from '../data/work-content'
 
 interface Props { 
@@ -61,6 +62,8 @@ export default function WorkDetailClient({ work, children }: Props) {
 
   return (
     <>
+      {/* 스크롤 등장 애니메이션 — @jji/ui 공통 (mo·career 상세와 동일한 움직임) */}
+      <RevealScope extraSelector=".p">
       {/* 상단바 */}
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '24px var(--px) 12px' }}>
         <button onClick={() => router.back()} style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', fontSize: '13px', color: 'var(--gray-600)' }}>
@@ -77,26 +80,26 @@ export default function WorkDetailClient({ work, children }: Props) {
         </button>
       </div>
 
-      <div style={{ padding: '32px var(--px) 24px', fontWeight: 800, fontSize: 'clamp(28px, 4.5vw, 56px)', letterSpacing: '-0.03em', lineHeight: 1.1 }}>
+      <div data-reveal style={{ padding: '32px var(--px) 24px', fontWeight: 800, fontSize: 'clamp(28px, 4.5vw, 56px)', letterSpacing: '-0.03em', lineHeight: 1.1 }}>
         {work.title}
       </div>
 
       {/* 썸네일 영역 */}
       {(work.thumbnail || work.images?.[0]) && (
-        <div style={{ margin: '0 var(--px)', aspectRatio: '16/9', background: 'var(--gray-100)', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
+        <div data-reveal="image" style={{ margin: '0 var(--px)', aspectRatio: '16/9', background: 'var(--gray-100)', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
           <img src={work.thumbnail || work.images[0]} alt={work.title} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
         </div>
       )}
 
       {/* 설명 영역 */}
       {work.excerpt && (
-        <div style={{ padding: '32px var(--px) 0', fontSize: '15px', lineHeight: 1.85, color: '#333', maxWidth: '820px' }}>
+        <div data-reveal style={{ padding: '32px var(--px) 0', fontSize: '15px', lineHeight: 1.85, color: '#333', maxWidth: '820px' }}>
           {work.excerpt}
         </div>
       )}
 
       {/* ✨ 스샷으로 보여주신 디테일 영역 다시 추가했습니다! */}
-      <div style={{
+      <div data-reveal style={{
         padding: '32px var(--px) 32px',
         display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))',
         gap: '8px 24px', maxWidth: '820px',
@@ -115,6 +118,7 @@ export default function WorkDetailClient({ work, children }: Props) {
       <div id="mdx-content-area" style={{ padding: '40px var(--px)' }}>
         {children}
       </div>
+      </RevealScope>
 
       {/* 알림 토스트 */}
       {toastVisible && (
