@@ -27,10 +27,11 @@ export const MOUSE_DOODLE_PATHS = [
 /** 쥐 머리 실루엣 (Rkgk 팝업 닫기 버튼) */
 export function MouseHead(props: SVGProps<SVGSVGElement>) {
   return (
-    <svg viewBox="0 0 100 86" fill="currentColor" aria-hidden {...props}>
-      <circle cx="21" cy="21" r="21" />
-      <circle cx="79" cy="21" r="21" />
-      <circle cx="50" cy="51" r="35" />
+    <svg viewBox="0 0 110 90" fill="currentColor" aria-hidden {...props}>
+      {/* 큰 귀(얼굴의 약 70%) + 작은 얼굴 → 곰이 아니라 쥐로 보이게 */}
+      <circle cx="24" cy="24" r="23" />
+      <circle cx="86" cy="24" r="23" />
+      <circle cx="55" cy="57" r="32" />
     </svg>
   )
 }
