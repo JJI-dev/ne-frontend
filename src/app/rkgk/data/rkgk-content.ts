@@ -16,8 +16,9 @@ export interface RkgkItem {
 
 // 최신순 (위가 최신)
 export const rkgkItems: RkgkItem[] = [
+  { id: 'elsword-exitus', title: '엘소드 - 엑시투스 (2026)', category: 'Illustration', image: '/images/rkgk/elsword-exitus.jpg' },
   { id: 'silver-palace-detective', title: '실버팰리스 - 탐정 (2026)', category: 'Illustration', image: '/images/rkgk/silver-palace-detective.jpg' },
-  { id: 'palm-sul', title: '팜 술 (2026)', category: 'Illustration', image: '/images/rkgk/palm-sul.jpg' },
+  { id: 'palm-sul', title: 'PUKEY GODDESS SHOT TRICK - 팜 술 (2026)', category: 'Illustration', image: '/images/rkgk/palm-sul.jpg' },
   { id: 'zzz-namgung-woo', title: '젠레스 존 제로 - 남궁우 (2026)', category: 'Illustration', image: '/images/rkgk/zzz-namgung-woo.jpg' },
   { id: 'zzz-suna', title: '젠레스 존 제로 - 수나 (2026)', category: 'Illustration', image: '/images/rkgk/zzz-suna.jpg' },
   { id: 'zzz-aria', title: '젠레스 존 제로 - 아리아 (2026)', category: 'Illustration', image: '/images/rkgk/zzz-aria.jpg' },
